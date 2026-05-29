@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celtic Esporte Clube | Boa Vista - RR</title>
+  <meta name="description" content="Celtic Esporte Clube: handebol, futsal, base, alto rendimento e projetos sociais em Boa Vista - RR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            celtic: {
+              red: '#e50914',
+              dark: '#070707',
+              ink: '#111114',
+              steel: '#aeb4bd'
+            }
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 0 30px rgba(229, 9, 20, .35)',
+            card: '0 20px 70px rgba(0, 0, 0, .35)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --red: #e50914;
+      --red-soft: rgba(229, 9, 20, .2);
+      --dark: #070707;
+      --line: rgba(255, 255, 255, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--dark);
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      font-family: Inter, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(229, 9, 20, .18), transparent 28rem),
+        radial-gradient(circle at 85% 26%, rgba(255, 255, 255, .08), transparent 22rem),
+        linear-gradient(135deg, #070707 0%, #111114 45%, #050505 100%);
+      cursor: default;
+    }
+
+    main,
+    section,
+    header,
+    footer {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .28;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 58px 58px;
+      animation: none;
+    }
+
+    @keyframes textureDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-58px, -58px, 0); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      display: none;
+      opacity: 0;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #fff, var(--red), #7a0006);
+      box-shadow: 0 0 18px rgba(229, 9, 20, .7);
+      transform-origin: left;
+    }
+
+    .navbar {
+      height: 92px;
+      background: transparent;
+      transition: height .35s ease, background .35s ease, box-shadow .35s ease, backdrop-filter .35s ease, border-color .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      height: 66px;
+      background: rgba(5, 5, 6, .76);
+      border-color: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .38);
+    }
+
+    .nav-link {
+      position: relative;
+      color: rgba(255, 255, 255, .78);
+      transition: color .25s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s ease;
+      box-shadow: 0 0 14px rgba(229, 9, 20, .9);
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .hero {
+      min-height: 100svh;
+      isolation: isolate;
+      background: #050505;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .72) 42%, rgba(0, 0, 0, .38) 68%, rgba(0, 0, 0, .92) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, .1), #070707 98%),
+        url("comandos/hero-bg-celtic-optimized.jpg");
+      background-position: center;
+      background-size: cover;
+      opacity: 1;
+      will-change: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 69% 44%, rgba(229, 9, 20, .32), transparent 22rem),
+        linear-gradient(115deg, rgba(229, 9, 20, .26), transparent 30%),
+        repeating-linear-gradient(112deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 18px);
+      mix-blend-mode: screen;
+      opacity: .45;
+    }
+
+    .hero-slashes,
+    .hero-smoke {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-slashes {
+      z-index: -1;
+      overflow: hidden;
+      display: none;
+    }
+
+    .hero-slashes span {
+      position: absolute;
+      width: 10rem;
+      height: 130%;
+      top: -15%;
+      right: var(--right);
+      background: linear-gradient(180deg, transparent, rgba(229, 9, 20, .82), transparent);
+      transform: skewX(-32deg);
+      opacity: var(--opacity);
+      animation: slashPulse 4.8s ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes slashPulse {
+      0%, 100% { transform: skewX(-32deg) translate3d(0, 0, 0); filter: brightness(1); }
+      50% { transform: skewX(-32deg) translate3d(18px, 0, 0); filter: brightness(1.35); }
+    }
+
+    .hero-smoke {
+      z-index: 1;
+      display: none;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse at 30% 100%, rgba(255, 255, 255, .22), transparent 34rem),
+        radial-gradient(ellipse at 75% 96%, rgba(255, 255, 255, .2), transparent 30rem);
+      filter: blur(16px);
+      animation: smokeMove 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes smokeMove {
+      from { transform: translate3d(-18px, 12px, 0) scale(1); }
+      to { transform: translate3d(18px, -8px, 0) scale(1.04); }
+    }
+
+    .hero-year {
+      position: absolute;
+      left: 44%;
+      top: 5%;
+      z-index: -1;
+      font-family: Anton, sans-serif;
+      font-size: clamp(7rem, 18vw, 17rem);
+      line-height: .8;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(229, 9, 20, .75);
+      opacity: .55;
+      letter-spacing: .02em;
+      animation: none;
+    }
+
+    @keyframes yearFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 12px, 0); }
+    }
+
+    .hero-title {
+      max-width: 100%;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, .28), 0 18px 36px rgba(0, 0, 0, .42);
+      filter: drop-shadow(0 0 22px rgba(229, 9, 20, .14));
+    }
+
+    .banner-title span {
+      display: block;
+      opacity: 0;
+      transform: translate3d(-46px, 0, 0) skewX(-8deg);
+      animation: bannerTitleIn .85s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+
+    .banner-title span:nth-child(2) {
+      animation-delay: .16s;
+    }
+
+    .banner-title span:nth-child(3) {
+      animation-delay: .32s;
+    }
+
+    @keyframes bannerTitleIn {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) skewX(-8deg);
+      }
+    }
+
+    .title-red {
+      color: #e50914;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, .35), 0 0 26px rgba(229, 9, 20, .35);
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      max-width: 100%;
+      color: rgba(255, 255, 255, .86);
+      font-size: clamp(.78rem, 1.5vw, 1.15rem);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker span:not(:last-child)::after {
+      content: "";
+      display: inline-block;
+      width: .36rem;
+      height: .36rem;
+      margin-left: .8rem;
+      border-radius: 999px;
+      background: #e50914;
+      box-shadow: 0 0 14px rgba(229, 9, 20, .9);
+      vertical-align: middle;
+    }
+
+    .since-line {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 34rem;
+      color: rgba(255, 255, 255, .88);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: .45em;
+      text-transform: uppercase;
+    }
+
+    .since-line::before,
+    .since-line::after {
+      content: "";
+      height: 2px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, #e50914);
+    }
+
+    .since-line::after {
+      background: linear-gradient(90deg, #e50914, transparent);
+    }
+
+    .value-item {
+      position: relative;
+      min-width: 8rem;
+      text-align: center;
+    }
+
+    .value-item + .value-item::before {
+      content: "";
+      position: absolute;
+      left: -1rem;
+      top: 8%;
+      width: 1px;
+      height: 84%;
+      background: rgba(255, 255, 255, .25);
+    }
+
+    .value-item i {
+      color: #e50914;
+      font-size: 2.5rem;
+      filter: drop-shadow(0 0 14px rgba(229, 9, 20, .55));
+      transition: transform .25s ease, filter .25s ease;
+    }
+
+    .value-item:hover i {
+      transform: translateY(-5px) scale(1.08);
+      filter: drop-shadow(0 0 22px rgba(229, 9, 20, .85));
+    }
+
+    .banner-button {
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+      border-radius: 0;
+      min-width: 16rem;
+    }
+
+    .hero-crest {
+      position: relative;
+      width: min(40vw, 30rem);
+      aspect-ratio: 1;
+      border-radius: 999px;
+      animation: crestFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(229, 9, 20, .42)) drop-shadow(0 26px 48px rgba(0, 0, 0, .55));
+    }
+
+    .hero-crest::before {
+      content: "";
+      position: absolute;
+      inset: -1.2rem;
+      border-radius: inherit;
+      border: 1px solid rgba(229, 9, 20, .45);
+      box-shadow: inset 0 0 34px rgba(229, 9, 20, .28), 0 0 34px rgba(229, 9, 20, .22);
+      animation: crestRing 3.8s linear infinite;
+    }
+
+    .hero-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
+    @keyframes crestFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+      50% { transform: translate3d(0, -14px, 0) rotate(1deg); }
+    }
+
+    @keyframes crestRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .social-icon {
+      width: 2.35rem;
+      height: 2.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(0, 0, 0, .25);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-4px) scale(1.07);
+      background: #e50914;
+      border-color: #e50914;
+      box-shadow: 0 0 22px rgba(229, 9, 20, .46);
+    }
+
+    .cinematic-title .word,
+    .cinematic-title .char {
+      display: inline-block;
+    }
+
+    .cinematic-title .char {
+      opacity: 0;
+      transform: translate3d(0, 1.1em, 0) rotateX(75deg);
+      filter: blur(8px);
+      animation: charReveal .72s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: calc(var(--i) * 36ms + .18s);
+    }
+
+    @keyframes charReveal {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(0);
+        filter: blur(0);
+      }
+    }
+
+    .section-title {
+      clip-path: inset(0 100% 0 0);
+      font-family: Anton, sans-serif;
+      font-style: italic;
+      color: #fff;
+      max-width: 100%;
+      text-transform: uppercase;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, .34), 0 18px 36px rgba(0, 0, 0, .42);
+      transform: translate3d(-24px, 0, 0);
+      transition: clip-path 1s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .section-title.aos-animate {
+      clip-path: inset(0 0 0 0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .section-title-fast {
+      transition-duration: .62s;
+    }
+
+    .section-title strong,
+    .section-title em {
+      color: #e50914;
+      font-style: inherit;
+    }
+
+    section p.text-celtic-red {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: rgba(255, 255, 255, .9);
+      font-family: Inter, sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .32em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+    }
+
+    section p.text-celtic-red::after {
+      content: "";
+      width: .36rem;
+      height: .36rem;
+      border-radius: 999px;
+      background: #e50914;
+      box-shadow: 0 0 14px rgba(229, 9, 20, .9);
+    }
+
+    [data-aos="blur-reveal"] {
+      opacity: 0;
+      filter: blur(18px);
+      transform: translate3d(0, 34px, 0) scale(.98);
+      transition-property: transform, opacity, filter;
+    }
+
+    [data-aos="blur-reveal"].aos-animate {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .premium-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .035));
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .26);
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, border-color .45s ease;
+      will-change: transform;
+    }
+
+    .premium-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(229, 9, 20, .36), transparent 34%);
+      transition: opacity .35s ease;
+    }
+
+    .premium-card:hover {
+      transform: translate3d(0, -10px, 0) scale(1.025);
+      border-color: rgba(229, 9, 20, .42);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .36), 0 0 24px rgba(229, 9, 20, .22);
+    }
+
+    .premium-card:hover::before {
+      opacity: 1;
+    }
+
+    .image-shell {
+      position: relative;
+      overflow: hidden;
+      background: #151515;
+    }
+
+    .image-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .78)), linear-gradient(120deg, rgba(229, 9, 20, .25), transparent 55%);
+      pointer-events: none;
+    }
+
+    .image-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.22, 1, .36, 1), filter .8s ease;
+      will-change: transform;
+    }
+
+    .transparent-image-card {
+      position: relative;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    .transparent-image-shell {
+      position: relative;
+      background: transparent;
+      overflow: visible;
+      width: 100%;
+      max-width: 38rem;
+      margin-inline: auto;
+    }
+
+    .transparent-image-shell::before {
+      content: "";
+      position: absolute;
+      left: 2%;
+      right: 10%;
+      top: 8%;
+      bottom: 4%;
+      z-index: -1;
+      border-radius: 42% 58% 48% 52% / 38% 44% 56% 62%;
+      background:
+        radial-gradient(circle at 36% 36%, rgba(255, 255, 255, .08), transparent 18%),
+        radial-gradient(circle at 30% 50%, rgba(229, 9, 20, .34), transparent 34%),
+        radial-gradient(circle at 54% 58%, rgba(0, 0, 0, .72), transparent 62%);
+      filter: blur(18px);
+      opacity: .9;
+    }
+
+    .transparent-image-shell::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 16%;
+      bottom: 3%;
+      z-index: -1;
+      height: 18%;
+      pointer-events: none;
+      border-radius: 999px;
+      background:
+        radial-gradient(ellipse at center, rgba(229, 9, 20, .18), transparent 46%),
+        radial-gradient(ellipse at center, rgba(0, 0, 0, .78), transparent 72%);
+      filter: blur(12px);
+      opacity: .95;
+    }
+
+    .transparent-image-shell img {
+      position: relative;
+      z-index: 1;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: scale(1.18);
+      transform-origin: center bottom;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, .72) 88%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, .72) 88%, transparent 100%);
+      filter:
+        drop-shadow(-18px 8px 24px rgba(229, 9, 20, .22))
+        drop-shadow(0 30px 44px rgba(0, 0, 0, .5))
+        drop-shadow(0 0 18px rgba(255, 255, 255, .08));
+    }
+
+    .image-shell.transparent-image-shell:hover img {
+      transform: scale(1.18) !important;
+      filter:
+        drop-shadow(-18px 8px 24px rgba(229, 9, 20, .22))
+        drop-shadow(0 30px 44px rgba(0, 0, 0, .5))
+        drop-shadow(0 0 18px rgba(255, 255, 255, .08)) !important;
+    }
+
+    .premium-card:hover .image-shell img,
+    .image-shell:hover img {
+      transform: scale(1.08);
+      filter: contrast(1.08) saturate(1.12);
+    }
+
+    .magnetic, .btn-ripple {
+      transform: translate3d(0, 0, 0);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+      will-change: transform;
+    }
+
+    .btn-ripple {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn-ripple::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .32), transparent);
+      transform: translateX(-120%);
+      transition: transform .55s ease, opacity .25s ease;
+    }
+
+    .btn-ripple:hover {
+      transform: translate3d(0, -3px, 0) scale(1.035);
+      box-shadow: 0 0 30px rgba(229, 9, 20, .42);
+    }
+
+    .btn-ripple:hover::before {
+      opacity: 1;
+      transform: translateX(120%);
+    }
+
+    .ripple-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .55);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      animation: ripple .65s ease-out forwards;
+    }
+
+    @keyframes ripple {
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(18);
+      }
+    }
+
+    .cursor-glow {
+      position: fixed;
+      z-index: 99;
+      top: 0;
+      left: 0;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, rgba(229, 9, 20, .2), transparent 68%);
+      mix-blend-mode: screen;
+      transition: opacity .25s ease;
+    }
+
+    .stat-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229, 9, 20, .9), transparent);
+    }
+
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14), transparent);
+      animation: skeleton 1.15s infinite;
+    }
+
+    @keyframes skeleton {
+      to { transform: translateX(100%); }
+    }
+
+    .mobile-menu {
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease, transform .24s ease;
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .org-menu summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .org-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .org-menu summary i:last-child {
+      transition: transform .25s ease;
+    }
+
+    .org-menu[open] summary i:last-child {
+      transform: rotate(180deg);
+    }
+
+    .org-node {
+      position: relative;
+    }
+
+    .org-node::after {
+      content: "";
+      position: absolute;
+      left: 2rem;
+      right: 2rem;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229, 9, 20, .65), transparent);
+      opacity: .55;
+    }
+
+    @media (max-width: 768px) {
+      .navbar { height: 76px; }
+      .navbar.scrolled { height: 62px; }
+      .hero-bg { transform: translate3d(0, 0, 0) scale(1.01) !important; }
+      .hero { min-height: auto; }
+      .hero > .relative {
+        min-width: 0;
+      }
+      .banner-title.hero-title {
+        font-size: clamp(3.85rem, 18vw, 5rem) !important;
+        line-height: .82;
+      }
+      .banner-title span {
+        max-width: 100%;
+      }
+      .section-title {
+        font-size: clamp(3rem, 14.5vw, 4.5rem) !important;
+        line-height: .9;
+        transform: translate3d(-12px, 0, 0);
+      }
+      .hero-year {
+        left: auto;
+        right: -1rem;
+        top: 5rem;
+        font-size: 7.5rem;
+        opacity: .28;
+      }
+      .hero-kicker {
+        flex-wrap: wrap;
+        gap: .45rem .65rem;
+        font-size: .72rem;
+        letter-spacing: .1em;
+      }
+      .hero-kicker span:not(:last-child)::after {
+        width: .24rem;
+        height: .24rem;
+        margin-left: .42rem;
+      }
+      section p.text-celtic-red {
+        gap: .45rem;
+        max-width: 100%;
+        font-size: .72rem;
+        letter-spacing: .1em;
+      }
+      section p.text-celtic-red::after {
+        width: .24rem;
+        height: .24rem;
+      }
+      .since-line {
+        max-width: 100%;
+        gap: .65rem;
+        font-size: .72rem;
+        letter-spacing: .12em;
+      }
+      .value-item {
+        min-width: 0;
+      }
+      .value-item + .value-item::before {
+        display: none;
+      }
+      .value-item i {
+        font-size: 2rem;
+      }
+      .banner-button {
+        width: 100%;
+        min-width: 0;
+      }
+      .transparent-image-shell {
+        max-width: 24rem;
+      }
+      .transparent-image-shell img,
+      .image-shell.transparent-image-shell:hover img {
+        transform: scale(1.05) !important;
+      }
+      .premium-card:hover { transform: translate3d(0, -5px, 0) scale(1.01); }
+      .cursor-glow { display: none; }
+      body::before { opacity: .18; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1180px) {
+      .navbar nav {
+        gap: 1rem;
+      }
+
+      .navbar .nav-link {
+        font-size: .72rem;
+      }
+
+      .navbar nav > div.lg\:flex {
+        gap: .9rem;
+        letter-spacing: .08em;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .banner-title.hero-title {
+        font-size: clamp(3.35rem, 17vw, 4rem) !important;
+      }
+
+      .section-title {
+        font-size: clamp(2.65rem, 13.5vw, 3.7rem) !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="navbar fixed inset-x-0 top-0 z-50 flex items-center">
+    <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 lg:px-8">
+      <a href="#inicio" class="magnetic flex items-center gap-3" aria-label="Celtic Esporte Clube">
+        <img src="comandos/logo.jpg" alt="Escudo Celtic Esporte Clube" class="h-11 w-11 rounded-full border border-white/15 object-cover shadow-glow">
+        <div class="leading-none">
+          <span class="block font-display text-2xl tracking-normal">CELTIC</span>
+          <span class="block text-[10px] font-bold uppercase tracking-[.26em] text-white/55">Esporte Clube</span>
+        </div>
+      </a>
+
+      <div class="hidden items-center gap-6 text-sm font-bold uppercase tracking-[.14em] lg:flex">
+        <a class="nav-link" href="#inicio">Início</a>
+        <a class="nav-link" href="#clube">Clube</a>
+        <a class="nav-link" href="#modalidades">Modalidades</a>
+        <a class="nav-link" href="#organograma">Equipe</a>
+        <a class="nav-link" href="#noticias">Notícias</a>
+        <a class="nav-link" href="#planos">Planos</a>
+        <a class="nav-link" href="#contato">Contato</a>
+      </div>
+
+      <a href="#contato" class="btn-ripple magnetic hidden rounded-full bg-celtic-red px-5 py-3 text-sm font-black uppercase tracking-[.12em] lg:inline-flex">
+        <i class="fa-solid fa-paper-plane mr-2"></i> Contato
+      </a>
+
+      <button id="menu-toggle" class="magnetic inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 lg:hidden" aria-label="Abrir menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+
+    <div class="mobile-menu absolute left-4 right-4 top-[72px] rounded-lg border border-white/10 bg-black/90 p-4 backdrop-blur-xl lg:hidden">
+      <div class="grid gap-3 text-sm font-bold uppercase tracking-[.14em]">
+        <a class="nav-link" href="#inicio">Início</a>
+        <a class="nav-link" href="#clube">Clube</a>
+        <a class="nav-link" href="#modalidades">Modalidades</a>
+        <a class="nav-link" href="#organograma">Equipe</a>
+        <a class="nav-link" href="#noticias">Notícias</a>
+        <a class="nav-link" href="#planos">Planos</a>
+        <a class="nav-link" href="#contato">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero relative flex min-h-screen items-center overflow-hidden px-5 pb-12 pt-28 lg:px-8">
+      <div class="hero-bg"></div>
+      <div class="hero-slashes" aria-hidden="true">
+        <span style="--right: 2%; --opacity: .78; --delay: 0s"></span>
+        <span style="--right: 12%; --opacity: .42; --delay: .7s"></span>
+        <span style="--right: 28%; --opacity: .24; --delay: 1.4s"></span>
+      </div>
+      <div class="hero-smoke" aria-hidden="true"></div>
+      <div class="hero-year" aria-hidden="true">2022</div>
+      <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1fr_.82fr]">
+        <div class="max-w-4xl">
+          <div data-aos="fade-right" class="hero-kicker mb-5">
+            <span>Disciplina</span>
+            <span>Garra</span>
+            <span>União</span>
+            <span>Respeito</span>
+          </div>
+
+          <h1 class="banner-title hero-title font-display text-[clamp(4.8rem,10.8vw,10.8rem)] uppercase leading-[.78] tracking-normal">
+            <span>Celtic</span><span class="title-red">Esporte</span><span>Clube</span>
+          </h1>
+
+          <div data-aos="fade-right" data-aos-delay="760" class="since-line mt-6">Desde 2022</div>
+
+          <p data-aos="fade-up" data-aos-delay="900" class="mt-7 max-w-2xl text-[clamp(1.4rem,2.7vw,2.15rem)] font-black italic uppercase leading-tight tracking-[.08em] text-white/88">
+            Mais que um clube,<br>uma <span class="text-celtic-red">família!</span>
+          </p>
+
+          <div data-aos="fade-up" data-aos-delay="1180" class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href="#clube" class="btn-ripple magnetic banner-button inline-flex items-center justify-center bg-celtic-red px-8 py-4 text-sm font-black italic uppercase tracking-[.14em]">
+              Conheça o clube <i class="fa-solid fa-chevron-right ml-5"></i>
+            </a>
+            <a href="#noticias" class="btn-ripple magnetic banner-button inline-flex items-center justify-center border border-white/35 bg-black/35 px-8 py-4 text-sm font-black italic uppercase tracking-[.14em] backdrop-blur-md">
+              Ver notícias <i class="fa-solid fa-chevron-right ml-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative hidden min-h-[38rem] items-center justify-center lg:hidden">
+          <div data-aos="fade-up" data-aos-delay="920" class="absolute bottom-14 right-2 text-center">
+            <div class="mb-4 flex items-center justify-center gap-4 text-sm font-black italic uppercase tracking-[.24em]">
+              <span class="h-px w-10 bg-celtic-red"></span>
+              Siga o Celtic
+              <span class="h-px w-10 bg-celtic-red"></span>
+            </div>
+            <div class="flex justify-center gap-4">
+              <a class="social-icon magnetic" href="#contato" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a class="social-icon magnetic" href="#contato" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="social-icon magnetic" href="#contato" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              <a class="social-icon magnetic" href="#contato" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden">
+        <div class="max-w-4xl">
+          <div data-aos="fade-right" class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[.2em] backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-celtic-red shadow-glow"></span>
+            Boa Vista, Roraima
+          </div>
+          <h1 class="cinematic-title font-display text-[clamp(4rem,10vw,10.5rem)] uppercase leading-[.86] tracking-normal">
+            Celtic<br>Esporte Clube
+          </h1>
+          <p data-aos="fade-up" data-aos-delay="850" class="mt-7 max-w-2xl text-lg leading-8 text-white/78 md:text-xl">
+            Handebol, futsal, formação de atletas e projetos sociais com disciplina, alto rendimento e impacto real na comunidade.
+          </p>
+          <div data-aos="fade-up" data-aos-delay="1000" class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href="#modalidades" class="btn-ripple magnetic inline-flex items-center justify-center rounded-full bg-celtic-red px-7 py-4 text-sm font-black uppercase tracking-[.14em]">
+              <i class="fa-solid fa-trophy mr-3"></i> Ver modalidades
+            </a>
+            <a href="#noticias" class="btn-ripple magnetic inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-black uppercase tracking-[.14em] backdrop-blur-md">
+              <i class="fa-solid fa-newspaper mr-3"></i> Últimas notícias
+            </a>
+          </div>
+        </div>
+
+        <div data-aos="zoom-in" data-aos-delay="600" class="premium-card rounded-lg p-5 backdrop-blur-md">
+          <div class="image-shell aspect-[4/5] rounded-md">
+            <img src="comandos/logo01.jpg" alt="Escudo premium do Celtic Esporte Clube">
+          </div>
+          <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+            <div>
+              <strong class="block font-display text-4xl">2022</strong>
+              <span class="text-xs uppercase tracking-[.18em] text-white/50">Marca</span>
+            </div>
+            <div>
+              <strong class="block font-display text-4xl">2</strong>
+              <span class="text-xs uppercase tracking-[.18em] text-white/50">Equipes</span>
+            </div>
+            <div>
+              <strong class="block font-display text-4xl">2030</strong>
+              <span class="text-xs uppercase tracking-[.18em] text-white/50">Visão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clube" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <div>
+            <p data-aos="fade-right" class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Identidade</p>
+            <h2 data-aos="fade-right" data-aos-delay="120" class="section-title mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Gestão esportiva com alma competitiva</h2>
+          </div>
+          <div data-aos="blur-reveal" data-aos-delay="220" class="text-lg leading-8 text-white/72">
+            <p>O Celtic Esporte Clube atua na transição de uma base recreativa para uma estrutura autossustentável, com governança, receita recorrente, categorias de base e alto rendimento em modalidades de quadra.</p>
+            <div class="stat-line my-8"></div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="premium-card rounded-lg p-5">
+                <i class="fa-solid fa-heart-pulse mb-5 text-2xl text-celtic-red"></i>
+                <strong class="block text-lg">Missão</strong>
+                <span class="text-sm text-white/58">Saúde, bem-estar e alto rendimento.</span>
+              </div>
+              <div class="premium-card rounded-lg p-5" data-aos-delay="160">
+                <i class="fa-solid fa-compass mb-5 text-2xl text-celtic-red"></i>
+                <strong class="block text-lg">Visão</strong>
+                <span class="text-sm text-white/58">Referência da Região Norte até 2030.</span>
+              </div>
+              <div class="premium-card rounded-lg p-5" data-aos-delay="260">
+                <i class="fa-solid fa-handshake-angle mb-5 text-2xl text-celtic-red"></i>
+                <strong class="block text-lg">Valores</strong>
+                <span class="text-sm text-white/58">Disciplina, ética e inclusão social.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modalidades" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p data-aos="fade-left" class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Categorias</p>
+            <h2 data-aos="fade-left" data-aos-delay="100" class="section-title mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Quadra, base e performance</h2>
+          </div>
+          <p data-aos="fade-up" data-aos-delay="200" class="max-w-xl text-white/65">Programas com foco em captação de talentos, mensalidades sustentáveis, recreativo adulto e núcleos sociais.</p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <article data-aos="fade-up" data-aos-delay="0" class="premium-card group rounded-lg p-6">
+            <i class="fa-solid fa-medal mb-8 text-4xl text-celtic-red"></i>
+            <h3 class="font-display text-3xl uppercase">Handebol</h3>
+            <p class="mt-4 text-sm leading-7 text-white/62">Equipes competitivas, calendário técnico e formação de atletas para torneios regionais.</p>
+          </article>
+          <article data-aos="fade-up" data-aos-delay="120" class="premium-card group rounded-lg p-6">
+            <i class="fa-solid fa-futbol mb-8 text-4xl text-celtic-red"></i>
+            <h3 class="font-display text-3xl uppercase">Futsal</h3>
+            <p class="mt-4 text-sm leading-7 text-white/62">Treinos de quadra, competições abertas e eventos geradores de caixa.</p>
+          </article>
+          <article data-aos="fade-up" data-aos-delay="240" class="premium-card group rounded-lg p-6">
+            <i class="fa-solid fa-children mb-8 text-4xl text-celtic-red"></i>
+            <h3 class="font-display text-3xl uppercase">Base</h3>
+            <p class="mt-4 text-sm leading-7 text-white/62">Escolinhas dos 7 aos 17 anos para desenvolvimento esportivo e cidadania.</p>
+          </article>
+          <article data-aos="fade-up" data-aos-delay="360" class="premium-card group rounded-lg p-6">
+            <i class="fa-solid fa-users-rays mb-8 text-4xl text-celtic-red"></i>
+            <h3 class="font-display text-3xl uppercase">Social</h3>
+            <p class="mt-4 text-sm leading-7 text-white/62">Núcleos gratuitos em comunidades com financiamento por editais e parcerias.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="organograma" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
+          <div>
+            <p data-aos="fade-right" class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Equipe</p>
+            <h2 data-aos="fade-right" data-aos-delay="100" class="section-title mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Estrutura institucional</h2>
+          </div>
+          <p data-aos="fade-up" data-aos-delay="200" class="text-lg leading-8 text-white/66">
+            A governança do Celtic é organizada por núcleos de decisão, operação técnica, finanças e comunicação para sustentar crescimento esportivo, social e administrativo.
+          </p>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-[.9fr_1.1fr]">
+          <div data-aos="zoom-in" class="premium-card rounded-lg p-6">
+            <div class="org-node rounded-lg border border-white/10 bg-black/25 p-5 text-center">
+              <i class="fa-solid fa-users mb-4 text-3xl text-celtic-red"></i>
+              <h3 class="font-display text-3xl uppercase">Assembleia Geral</h3>
+              <p class="mt-2 text-sm text-white/58">Sócios e instância máxima de deliberação.</p>
+            </div>
+
+            <div class="mx-auto h-8 w-px bg-gradient-to-b from-celtic-red to-white/10"></div>
+
+            <div class="org-node rounded-lg border border-celtic-red/30 bg-celtic-red/10 p-5 text-center shadow-glow">
+              <i class="fa-solid fa-shield-halved mb-4 text-3xl text-celtic-red"></i>
+              <h3 class="font-display text-3xl uppercase">Diretoria Executiva</h3>
+              <p class="mt-2 text-sm text-white/62">Coordena estratégia, metas e integração das diretorias.</p>
+            </div>
+
+            <div class="mx-auto h-8 w-px bg-gradient-to-b from-celtic-red to-white/10"></div>
+
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="rounded-lg border border-white/10 bg-white/[.04] p-4 text-center">
+                <i class="fa-solid fa-dumbbell mb-3 text-xl text-celtic-red"></i>
+                <strong class="block text-sm uppercase tracking-[.12em]">Técnica</strong>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[.04] p-4 text-center">
+                <i class="fa-solid fa-coins mb-3 text-xl text-celtic-red"></i>
+                <strong class="block text-sm uppercase tracking-[.12em]">Financeira</strong>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[.04] p-4 text-center">
+                <i class="fa-solid fa-bullhorn mb-3 text-xl text-celtic-red"></i>
+                <strong class="block text-sm uppercase tracking-[.12em]">Marketing</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-4">
+            <details data-aos="fade-left" data-aos-delay="0" class="org-menu premium-card rounded-lg p-5" open>
+              <summary class="flex items-center justify-between gap-4">
+                <span class="flex items-center gap-4">
+                  <i class="fa-solid fa-users text-2xl text-celtic-red"></i>
+                  <span>
+                    <strong class="block text-lg">Assembleia Geral / Sócios</strong>
+                    <small class="text-white/50">Deliberação institucional</small>
+                  </span>
+                </span>
+                <i class="fa-solid fa-chevron-down text-white/55"></i>
+              </summary>
+              <div class="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm leading-7 text-white/64 sm:grid-cols-2">
+                <p>Aprova diretrizes, acompanha decisões estratégicas e representa a base associativa do clube.</p>
+                <p>Garante transparência institucional, legitimidade e alinhamento com a missão esportiva e social.</p>
+              </div>
+            </details>
+
+            <details data-aos="fade-left" data-aos-delay="120" class="org-menu premium-card rounded-lg p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <span class="flex items-center gap-4">
+                  <i class="fa-solid fa-shield-halved text-2xl text-celtic-red"></i>
+                  <span>
+                    <strong class="block text-lg">Diretoria Executiva</strong>
+                    <small class="text-white/50">Gestão central</small>
+                  </span>
+                </span>
+                <i class="fa-solid fa-chevron-down text-white/55"></i>
+              </summary>
+              <div class="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm leading-7 text-white/64 sm:grid-cols-2">
+                <p>Define prioridades, coordena metas e conecta as áreas técnica, financeira e de marketing.</p>
+                <p>Transforma planejamento em execução, com foco em sustentabilidade e crescimento do Celtic.</p>
+              </div>
+            </details>
+
+            <details data-aos="fade-left" data-aos-delay="240" class="org-menu premium-card rounded-lg p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <span class="flex items-center gap-4">
+                  <i class="fa-solid fa-dumbbell text-2xl text-celtic-red"></i>
+                  <span>
+                    <strong class="block text-lg">Diretoria Técnica</strong>
+                    <small class="text-white/50">Treinos, base e alto rendimento</small>
+                  </span>
+                </span>
+                <i class="fa-solid fa-chevron-down text-white/55"></i>
+              </summary>
+              <div class="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm leading-7 text-white/64 sm:grid-cols-3">
+                <p>Treinadores e comissões técnicas.</p>
+                <p>Monitores das categorias de base.</p>
+                <p>Preparadores e calendário competitivo.</p>
+              </div>
+            </details>
+
+            <details data-aos="fade-left" data-aos-delay="360" class="org-menu premium-card rounded-lg p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <span class="flex items-center gap-4">
+                  <i class="fa-solid fa-coins text-2xl text-celtic-red"></i>
+                  <span>
+                    <strong class="block text-lg">Diretoria Financeira</strong>
+                    <small class="text-white/50">Captação, caixa e prestação de contas</small>
+                  </span>
+                </span>
+                <i class="fa-solid fa-chevron-down text-white/55"></i>
+              </summary>
+              <div class="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm leading-7 text-white/64 sm:grid-cols-3">
+                <p>Captação de recursos e editais.</p>
+                <p>Fluxo de caixa e controle de despesas.</p>
+                <p>Relatórios e prestação de contas.</p>
+              </div>
+            </details>
+
+            <details data-aos="fade-left" data-aos-delay="480" class="org-menu premium-card rounded-lg p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <span class="flex items-center gap-4">
+                  <i class="fa-solid fa-bullhorn text-2xl text-celtic-red"></i>
+                  <span>
+                    <strong class="block text-lg">Diretoria de Marketing</strong>
+                    <small class="text-white/50">Imagem, redes e parcerias</small>
+                  </span>
+                </span>
+                <i class="fa-solid fa-chevron-down text-white/55"></i>
+              </summary>
+              <div class="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm leading-7 text-white/64 sm:grid-cols-3">
+                <p>Redes sociais e conteúdo digital.</p>
+                <p>Eventos, patrocínios e ativações.</p>
+                <p>Relacionamento com parceiros e imprensa.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div data-aos="zoom-in" class="transparent-image-card rounded-lg p-0">
+          <div class="image-shell transparent-image-shell aspect-[1/1] rounded-md">
+            <img src="img/04.png" alt="Comissão técnica do Celtic Esporte Clube" class="parallax-image">
+          </div>
+        </div>
+        <div>
+          <p data-aos="fade-left" class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Equipe</p>
+          <h2 data-aos="fade-left" data-aos-delay="100" class="section-title mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Comissão técnica e cultura vencedora</h2>
+          <p data-aos="fade-up" data-aos-delay="220" class="mt-7 text-lg leading-8 text-white/68">A diretoria técnica coordena calendário, treinadores, monitores de base e preparação das equipes de alto rendimento.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div data-aos="fade-up" data-aos-delay="320" class="premium-card rounded-lg p-5">
+              <i class="fa-solid fa-clipboard-check mb-4 text-2xl text-celtic-red"></i>
+              <strong>Governança técnica</strong>
+              <p class="mt-2 text-sm text-white/58">Planejamento claro para treinos, torneios e evolução dos atletas.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="440" class="premium-card rounded-lg p-5">
+              <i class="fa-solid fa-chart-line mb-4 text-2xl text-celtic-red"></i>
+              <strong>Performance</strong>
+              <p class="mt-2 text-sm text-white/58">Rotina orientada por disciplina, métricas e competitividade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="noticias" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 text-center">
+          <p data-aos="fade-up" class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Notícias</p>
+          <h2 data-aos="fade-up" data-aos-delay="100" class="section-title mx-auto mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Temporada em movimento</h2>
+          <p data-aos="fade-up" data-aos-delay="220" class="mx-auto mt-5 max-w-2xl text-white/62">Cards entram em sequência ao descer a página, com skeleton de carregamento antes da renderização.</p>
+        </div>
+
+        <div id="news-grid" class="grid gap-5 md:grid-cols-3">
+          <div class="premium-card rounded-lg p-4">
+            <div class="skeleton h-52 rounded-md"></div>
+            <div class="skeleton mt-5 h-5 w-2/3 rounded"></div>
+            <div class="skeleton mt-3 h-4 w-full rounded"></div>
+            <div class="skeleton mt-2 h-4 w-4/5 rounded"></div>
+          </div>
+          <div class="premium-card rounded-lg p-4">
+            <div class="skeleton h-52 rounded-md"></div>
+            <div class="skeleton mt-5 h-5 w-2/3 rounded"></div>
+            <div class="skeleton mt-3 h-4 w-full rounded"></div>
+            <div class="skeleton mt-2 h-4 w-4/5 rounded"></div>
+          </div>
+          <div class="premium-card rounded-lg p-4">
+            <div class="skeleton h-52 rounded-md"></div>
+            <div class="skeleton mt-5 h-5 w-2/3 rounded"></div>
+            <div class="skeleton mt-3 h-4 w-full rounded"></div>
+            <div class="skeleton mt-2 h-4 w-4/5 rounded"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-8 lg:grid-cols-3">
+          <div class="lg:col-span-1">
+            <p data-aos="fade-right" class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Receita</p>
+            <h2 data-aos="fade-right" data-aos-delay="40" data-aos-duration="520" class="section-title section-title-fast mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Modelo sustentável</h2>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2 lg:col-span-2">
+            <div data-aos="fade-left" data-aos-delay="180" class="premium-card rounded-lg p-6">
+              <i class="fa-solid fa-school mb-5 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">Escolinhas</h3>
+              <p class="mt-3 text-sm leading-7 text-white/62">Mensalidades de base e captação de talentos locais.</p>
+            </div>
+            <div data-aos="fade-left" data-aos-delay="260" class="premium-card rounded-lg p-6">
+              <i class="fa-solid fa-id-card mb-5 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">Sócio-atleta</h3>
+              <p class="mt-3 text-sm leading-7 text-white/62">Treinos recreativos adultos e uso organizado de quadras.</p>
+            </div>
+            <div data-aos="fade-left" data-aos-delay="340" class="premium-card rounded-lg p-6">
+              <i class="fa-solid fa-file-signature mb-5 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">Editais</h3>
+              <p class="mt-3 text-sm leading-7 text-white/62">Projetos sociais viabilizados por leis de incentivo e emendas.</p>
+            </div>
+            <div data-aos="fade-left" data-aos-delay="420" class="premium-card rounded-lg p-6">
+              <i class="fa-solid fa-shirt mb-5 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">Merchandising</h3>
+              <p class="mt-3 text-sm leading-7 text-white/62">Uniformes, produtos oficiais e pacotes de patrocínio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div data-aos="fade-up" class="mb-12 max-w-3xl">
+          <p class="text-sm font-black uppercase tracking-[.28em] text-celtic-red">Contato</p>
+          <h2 data-aos="fade-up" data-aos-delay="100" class="section-title mt-4 font-display text-5xl uppercase leading-none md:text-7xl">Fale com o Celtic</h2>
+          <p class="mt-5 text-white/66">Use o formulario ou escolha um dos canais abaixo para falar com a diretoria sobre treinos, categorias, eventos, parcerias e projetos sociais.</p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[1.08fr_.92fr]">
+          <form data-aos="fade-right" action="mailto:contato@celticesporteclube.com" method="post" enctype="text/plain" class="rounded-lg border border-white/10 bg-white/[.06] p-6 shadow-card md:p-8">
+            <div class="grid gap-5 md:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 block text-xs font-black uppercase tracking-[.18em] text-white/55">Nome</span>
+                <input name="nome" type="text" required placeholder="Seu nome" class="w-full rounded-lg border border-white/10 bg-black/35 px-4 py-3 text-sm text-white outline-none transition focus:border-celtic-red focus:ring-2 focus:ring-celtic-red/25">
+              </label>
+              <label class="block">
+                <span class="mb-2 block text-xs font-black uppercase tracking-[.18em] text-white/55">Telefone ou WhatsApp</span>
+                <input name="telefone" type="tel" placeholder="(95) 00000-0000" class="w-full rounded-lg border border-white/10 bg-black/35 px-4 py-3 text-sm text-white outline-none transition focus:border-celtic-red focus:ring-2 focus:ring-celtic-red/25">
+              </label>
+            </div>
+            <div class="mt-5 grid gap-5 md:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 block text-xs font-black uppercase tracking-[.18em] text-white/55">E-mail</span>
+                <input name="email" type="email" required placeholder="voce@email.com" class="w-full rounded-lg border border-white/10 bg-black/35 px-4 py-3 text-sm text-white outline-none transition focus:border-celtic-red focus:ring-2 focus:ring-celtic-red/25">
+              </label>
+              <label class="block">
+                <span class="mb-2 block text-xs font-black uppercase tracking-[.18em] text-white/55">Assunto</span>
+                <select name="assunto" class="w-full rounded-lg border border-white/10 bg-black/35 px-4 py-3 text-sm text-white outline-none transition focus:border-celtic-red focus:ring-2 focus:ring-celtic-red/25">
+                  <option class="bg-black" value="Treinos e categorias">Treinos e categorias</option>
+                  <option class="bg-black" value="Patrocinio e parcerias">Patrocinio e parcerias</option>
+                  <option class="bg-black" value="Projetos sociais">Projetos sociais</option>
+                  <option class="bg-black" value="Eventos">Eventos</option>
+                  <option class="bg-black" value="Outro contato">Outro contato</option>
+                </select>
+              </label>
+            </div>
+            <label class="mt-5 block">
+              <span class="mb-2 block text-xs font-black uppercase tracking-[.18em] text-white/55">Mensagem</span>
+              <textarea name="mensagem" rows="6" required placeholder="Escreva sua mensagem" class="w-full resize-none rounded-lg border border-white/10 bg-black/35 px-4 py-3 text-sm text-white outline-none transition focus:border-celtic-red focus:ring-2 focus:ring-celtic-red/25"></textarea>
+            </label>
+            <button type="submit" class="btn-ripple magnetic mt-6 inline-flex w-full items-center justify-center rounded-full bg-celtic-red px-7 py-4 text-sm font-black uppercase tracking-[.14em] sm:w-auto">
+              <i class="fa-solid fa-paper-plane mr-3"></i> Enviar mensagem
+            </button>
+          </form>
+
+          <div data-aos="fade-left" class="grid gap-4">
+            <a href="mailto:contato@celticesporteclube.com" class="premium-card rounded-lg p-6 transition hover:border-celtic-red/60">
+              <i class="fa-solid fa-envelope mb-4 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">E-mail</h3>
+              <p class="mt-2 text-sm leading-7 text-white/62">contato@celticesporteclube.com</p>
+            </a>
+            <div class="premium-card rounded-lg p-6">
+              <i class="fa-solid fa-location-dot mb-4 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">Localizacao</h3>
+              <p class="mt-2 text-sm leading-7 text-white/62">Boa Vista, Roraima</p>
+            </div>
+            <div class="premium-card rounded-lg p-6">
+              <i class="fa-solid fa-share-nodes mb-4 text-3xl text-celtic-red"></i>
+              <h3 class="text-xl font-black">Redes sociais</h3>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a class="social-icon magnetic" href="#" aria-label="Instagram do Celtic Esporte Clube"><i class="fa-brands fa-instagram"></i></a>
+                <a class="social-icon magnetic" href="#" aria-label="Facebook do Celtic Esporte Clube"><i class="fa-brands fa-facebook-f"></i></a>
+                <a class="social-icon magnetic" href="#" aria-label="YouTube do Celtic Esporte Clube"><i class="fa-brands fa-youtube"></i></a>
+                <a class="social-icon magnetic" href="#" aria-label="TikTok do Celtic Esporte Clube"><i class="fa-brands fa-tiktok"></i></a>
+              </div>
+            </div>
+            <a href="#inicio" class="btn-ripple magnetic inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-black uppercase tracking-[.14em]">
+              <i class="fa-solid fa-arrow-up mr-3"></i> Voltar ao topo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 px-5 py-8 text-center text-sm text-white/48 lg:px-8">
+    <p>Celtic Esporte Clube - Boa Vista, RR. Alto rendimento, base e inclusão social.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    $(function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+      $('.cinematic-title').each(function () {
+        const html = $(this).html().split('<br>');
+        let index = 0;
+        const lines = html.map(line => {
+          return line.trim().split(' ').map(word => {
+            const chars = word.split('').map(char => {
+              const safeChar = char === ' ' ? '&nbsp;' : char;
+              return `<span class="char" style="--i:${index++}">${safeChar}</span>`;
+            }).join('');
+            return `<span class="word">${chars}</span>`;
+          }).join(' ');
+        });
+        $(this).html(lines.join('<br>'));
+      });
+
+      if (window.AOS) {
+        AOS.init({
+          once: true,
+          mirror: false,
+          duration: 650,
+          easing: 'ease-out-cubic',
+          offset: isMobile ? 70 : 110,
+          delay: 20,
+          disable: reduceMotion
+        });
+      }
+
+      function scrollToAnchor(target) {
+        const id = target.slice(1);
+        const element = document.getElementById(id);
+        if (!element) return false;
+
+        const headerOffset = isMobile ? 68 : 78;
+        const top = Math.max(0, element.getBoundingClientRect().top + window.pageYOffset - headerOffset);
+
+        $('html, body').stop(true).animate({ scrollTop: top }, reduceMotion ? 0 : 430, 'swing');
+        history.pushState(null, '', target);
+        return true;
+      }
+
+      $('a[href^="#"]').on('click', function (event) {
+        const target = $(this).attr('href');
+        $('.mobile-menu').removeClass('open');
+
+        if (!target || target === '#') {
+          event.preventDefault();
+          return;
+        }
+
+        if (scrollToAnchor(target)) {
+          event.preventDefault();
+        }
+      });
+
+      $('#menu-toggle').on('click', function () {
+        $('.mobile-menu').toggleClass('open');
+      });
+
+      const $nav = $('.navbar');
+      const $progress = $('#scroll-progress');
+      const $heroBg = $('.hero-bg');
+      const $cursor = $('.cursor-glow');
+      let ticking = false;
+
+      function onScroll() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        $nav.toggleClass('scrolled', scrollTop > 20);
+        $progress[0].style.width = progress + '%';
+
+        ticking = false;
+      }
+
+      $(window).on('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      });
+      onScroll();
+
+      $('.premium-card').on('mousemove', function (event) {
+        const rect = this.getBoundingClientRect();
+        this.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        this.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      });
+
+      if (false) $('.magnetic').on('mousemove', function (event) {
+        if (isMobile || reduceMotion || !window.gsap) return;
+        const rect = this.getBoundingClientRect();
+        const x = (event.clientX - rect.left - rect.width / 2) * 0.12;
+        const y = (event.clientY - rect.top - rect.height / 2) * 0.12;
+        gsap.to(this, { x, y, duration: 0.35, ease: 'power3.out' });
+      }).on('mouseleave', function () {
+        if (isMobile || reduceMotion || !window.gsap) return;
+        gsap.to(this, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, .45)' });
+      });
+
+      $('.btn-ripple').on('click', function (event) {
+        const rect = this.getBoundingClientRect();
+        const $dot = $('<span class="ripple-dot"></span>');
+        $dot.css({ left: event.clientX - rect.left, top: event.clientY - rect.top });
+        $(this).append($dot);
+        setTimeout(() => $dot.remove(), 700);
+      });
+
+      if (false && !isMobile && !reduceMotion) {
+        $(window).on('mousemove', function (event) {
+          $cursor.css({ opacity: 1, transform: `translate3d(${event.clientX - 90}px, ${event.clientY - 90}px, 0)` });
+        });
+        $('.premium-card, .btn-ripple, .nav-link, .magnetic').on('mouseenter', () => $cursor.css('opacity', .95));
+      }
+
+      const news = [
+        {
+          img: 'img/01.png',
+          tag: 'Nova temporada',
+          title: 'Comissão técnica reforça planejamento adulto masculino',
+          text: 'Preparação, disciplina e continuidade abrem a jornada competitiva do Celtic.'
+        },
+        {
+          img: 'img/02.png',
+          tag: 'Institucional',
+          title: 'Clube avança em modelo de gestão autossustentável',
+          text: 'Base, recreativo, patrocínios e editais formam os pilares de crescimento.'
+        },
+        {
+          img: 'img/03.png',
+          tag: 'Categorias',
+          title: 'Escolinhas miram formação de atletas dos 7 aos 17 anos',
+          text: 'Projeto une desenvolvimento esportivo, cidadania e captação de talentos.'
+        }
+      ];
+
+      setTimeout(function () {
+        $('#news-grid').empty();
+        news.forEach(function (item, index) {
+          $('#news-grid').append(`
+            <article data-aos="fade-up" data-aos-delay="${index * 150}" class="premium-card rounded-lg p-4">
+              <div class="image-shell h-56 rounded-md">
+                <img src="${item.img}" alt="${item.title}">
+              </div>
+              <div class="relative z-10 p-2 pt-5">
+                <span class="text-xs font-black uppercase tracking-[.22em] text-celtic-red">${item.tag}</span>
+                <h3 class="mt-3 text-2xl font-black leading-tight">${item.title}</h3>
+                <p class="mt-3 text-sm leading-7 text-white/62">${item.text}</p>
+              </div>
+            </article>
+          `);
+        });
+        if (window.AOS) {
+          AOS.refreshHard();
+        }
+      }, 650);
+
+      const enableParticles = false;
+      const canvas = document.getElementById('particles');
+      if (!enableParticles || !canvas || isMobile) {
+        return;
+      }
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let particleFrame = 0;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth * window.devicePixelRatio;
+        canvas.height = window.innerHeight * window.devicePixelRatio;
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+        const count = isMobile ? 12 : 28;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.4 + .35,
+          vx: (Math.random() - .5) * .12,
+          vy: (Math.random() - .5) * .12,
+          a: Math.random() * .35 + .08
+        }));
+      }
+
+      function drawParticles() {
+        if (reduceMotion) return;
+        particleFrame = setTimeout(drawParticles, 50);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -10) p.x = window.innerWidth + 10;
+          if (p.x > window.innerWidth + 10) p.x = -10;
+          if (p.y < -10) p.y = window.innerHeight + 10;
+          if (p.y > window.innerHeight + 10) p.y = -10;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(229, 9, 20, ${p.a})`;
+          ctx.shadowBlur = 0;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      resizeCanvas();
+      drawParticles();
+      $(window).on('resize', function () {
+        clearTimeout(particleFrame);
+        resizeCanvas();
+        drawParticles();
+        if (window.AOS) {
+          AOS.refresh();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
