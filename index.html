@@ -171,7 +171,7 @@
       background-image:
         linear-gradient(90deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .72) 42%, rgba(0, 0, 0, .38) 68%, rgba(0, 0, 0, .92) 100%),
         linear-gradient(180deg, rgba(0, 0, 0, .1), #070707 98%),
-        url("comandos/hero-bg-celtic-optimized.jpg");
+        url("comandos/hero-bg-celtic-optimized.webp");
       background-position: center;
       background-size: cover;
       opacity: 1;
@@ -920,7 +920,7 @@
   <header class="navbar fixed inset-x-0 top-0 z-50 flex items-center">
     <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 lg:px-8">
       <a href="#inicio" class="magnetic flex items-center gap-3" aria-label="Celtic Esporte Clube">
-        <img src="comandos/logo.jpg" alt="Escudo Celtic Esporte Clube" class="h-11 w-11 rounded-full border border-white/15 object-cover shadow-glow">
+        <img src="comandos/logo.webp" alt="Escudo Celtic Esporte Clube" width="150" height="150" decoding="async" class="h-11 w-11 rounded-full border border-white/15 object-cover shadow-glow">
         <div class="leading-none">
           <span class="block font-display text-2xl tracking-normal">CELTIC</span>
           <span class="block text-[10px] font-bold uppercase tracking-[.26em] text-white/55">Esporte Clube</span>
@@ -1039,7 +1039,7 @@
 
         <div data-aos="zoom-in" data-aos-delay="600" class="premium-card rounded-lg p-5 backdrop-blur-md">
           <div class="image-shell aspect-[4/5] rounded-md">
-            <img src="comandos/logo01.jpg" alt="Escudo premium do Celtic Esporte Clube">
+            <img src="comandos/logo01.webp" alt="Escudo premium do Celtic Esporte Clube" width="720" height="1281" decoding="async">
           </div>
           <div class="mt-5 grid grid-cols-3 gap-3 text-center">
             <div>
@@ -1269,7 +1269,7 @@
       <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <div data-aos="zoom-in" class="transparent-image-card rounded-lg p-0">
           <div class="image-shell transparent-image-shell equipe-image-shell aspect-[16/10] rounded-md">
-            <img src="img/comissao-tecnica-grupo-transparente-clean.png" alt="Comissão técnica do Celtic Esporte Clube" class="parallax-image">
+            <img src="img/comissao-tecnica-grupo-transparente-clean.webp" alt="Comissão técnica do Celtic Esporte Clube" width="1280" height="852" loading="lazy" decoding="async" class="parallax-image">
           </div>
         </div>
         <div>
@@ -1559,19 +1559,19 @@
 
       const news = [
         {
-          img: 'img/01.png',
+          img: 'img/01.webp',
           tag: 'Nova temporada',
           title: 'Comissão técnica reforça planejamento adulto masculino',
           text: 'Preparação, disciplina e continuidade abrem a jornada competitiva do Celtic.'
         },
         {
-          img: 'img/02.png',
+          img: 'img/02.webp',
           tag: 'Institucional',
           title: 'Clube avança em modelo de gestão autossustentável',
           text: 'Base, recreativo, patrocínios e editais formam os pilares de crescimento.'
         },
         {
-          img: 'img/03.png',
+          img: 'img/03.webp',
           tag: 'Categorias',
           title: 'Escolinhas miram formação de atletas dos 7 aos 17 anos',
           text: 'Projeto une desenvolvimento esportivo, cidadania e captação de talentos.'
@@ -1584,7 +1584,7 @@
           $('#news-grid').append(`
             <article data-aos="fade-up" data-aos-delay="${index * 150}" class="premium-card rounded-lg p-4">
               <div class="image-shell h-56 rounded-md">
-                <img src="${item.img}" alt="${item.title}">
+                <img src="${item.img}" alt="${item.title}" width="1280" height="853" loading="lazy" decoding="async">
               </div>
               <div class="relative z-10 p-2 pt-5">
                 <span class="text-xs font-black uppercase tracking-[.22em] text-celtic-red">${item.tag}</span>
